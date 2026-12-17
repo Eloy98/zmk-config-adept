@@ -102,6 +102,7 @@
     keymap {
         compatible = "zmk,keymap";
         mouse_layer {
+            display-name = "Mouse";
             bindings = <
         //╭────────────────┬──────────┬─────────┬──────────────────────────────╮
         //│  Left Tab      │ Previous │ Next    │ scroll_layer/Right Tab       │
@@ -114,6 +115,7 @@
         };
 
         scroll_layer {
+            display-name = "Scroll";
             bindings = <
         //╭─────────────────┬───────────────────┬────────────────┬─────────────────╮
         //│  Play&Pause     │ Vol_down          │ Vol_up         │ to_0            │

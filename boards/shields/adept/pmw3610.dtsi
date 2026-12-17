@@ -42,7 +42,7 @@
 
     trackball: trackball@0 {
         status = "okay";
-        compatible = "pixart,pmw3610-efogtech";
+        compatible = "pixart,pmw3610-alt";
         reg = <0>;
         spi-max-frequency = <2000000>;
         irq-gpios = <&gpio1 15 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>; // MOT P1.15
@@ -51,7 +51,10 @@
         x-input-code = <INPUT_REL_X>;
         y-input-code = <INPUT_REL_Y>;
 
-        // force-awake will cause warping and cursor jumping. Don't recommend now.
-        force-high-performance;
+        // The driver rotates the pointer by 45 degrees per layer for layers 1-7 (Nape's orientation
+        // layers). Adept has no orientation, so mark those layers as scroll-type: the driver then
+        // keeps the base orientation (0 degrees) on them. Layer 1 is the real scroll layer; the
+        // rest just keep layers added later from rotating the pointer.
+        scroll-layers = <1 2 3 4 5 6 7>;
     };
 };

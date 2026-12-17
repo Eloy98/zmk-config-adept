@@ -1,9 +1,11 @@
 include:
-  - board: xiao_ble
+  - board: xiao_ble/nrf52840/zmk
     shield: adept_board
     # snippet: zmk-usb-logging
     snippet: studio-rpc-usb-uart
-    cmake-args: -DCONFIG_ZMK_STUDIO=y
+    # Same Console settings as zmk-for-nape: runtime RPC plus the larger RPC stack/buffers it needs.
+    cmake-args: -DCONFIG_ZMK_STUDIO=y -DCONFIG_NAPE_RUNTIME_COMBOS=y -DCONFIG_MAIN_STACK_SIZE=2048 -DCONFIG_ZMK_STUDIO_RPC_THREAD_STACK_SIZE=8192 -DCONFIG_ZMK_STUDIO_RPC_RX_BUF_SIZE=1024
+    artifact-name: adept-console
 
-  - board: xiao_ble
+  - board: xiao_ble/nrf52840/zmk
     shield: settings_reset

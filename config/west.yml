@@ -1,22 +1,22 @@
 manifest:
   remotes:
-    - name: zmkfirmware
-      url-base: https://github.com/zmkfirmware
+    - name: menbou0202
+      url-base: https://github.com/menbou0202
     - name: badjeff
       url-base: https://github.com/badjeff/
-    - name: efogdev
-      url-base: https://github.com/efogdev
     - name: nuovotaka
       url-base: https://github.com/nuovotaka
 
   projects:
+    # Same pinned ZMK fork and PMW3610 driver as zmk-for-nape: the fork adds the runtime
+    # settings RPC Nape Console uses (CPI, Hold-Tap), the driver implements the CPI hooks.
     - name: zmk
-      remote: zmkfirmware
-      revision: main
+      remote: menbou0202
+      revision: b3544e343c28580a2f5e68c23e83d6f175b8595f
       import: app/west.yml
-    - name: zmk-pmw3610-driver
-      remote: efogdev
-      revision: zephyr-4.1
+    - name: zmk-pmw3610-driver-nape
+      remote: menbou0202
+      revision: 4be9979b9ff008b209de8c523ab2665da1adc28e
     - name: zmk-input-processor-report-rate-limit
       remote: badjeff
       revision: main
